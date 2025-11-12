@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="h-full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>結帳｜彩市集 C2C</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="layout-root bg-neutral-50 text-gray-800 font-body">
+  <header class="site-header">
+    <div class="container-p py-3 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2" aria-label="返回首頁">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-pink text-white font-bold">C2C</span>
+        <span class="text-xl font-bold font-heading">結帳</span>
+      </a>
+      <a href="index.html" class="btn-ghost">繼續購物</a>
+    </div>
+  </header>
+
+  <main class="layout-main container-p py-6 grid gap-6 md:grid-cols-3">
+    <section class="md:col-span-2 space-y-4">
+      <h2 class="font-heading text-lg font-bold">購物車明細</h2>
+      <ul id="checkoutList" class="space-y-3"></ul>
+    </section>
+    <aside class="space-y-4">
+      <div class="card p-4 space-y-3">
+        <h3 class="font-heading font-bold">訂單摘要</h3>
+        <div class="flex items-center justify-between text-sm"><span>小計</span><span id="sumSubtotal">$0</span></div>
+        <div class="flex items-center justify-between text-sm"><span>折扣</span><span id="sumDiscount">-$0</span></div>
+        <div class="flex items-center justify-between text-sm"><span>運費</span><span id="sumShipping">$0</span></div>
+        <div class="flex items-center justify-between text-base font-bold pt-1"><span>總計</span><span id="sumTotal">$0</span></div>
+        <button class="btn-primary w-full mt-2" id="placeOrder">下單</button>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="assets/js/cart.js"></script>
+  <script type="module" src="assets/js/modules/app.js"></script>
+  <script type="module" src="assets/js/modules/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="h-full">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>商品詳情｜彩市集</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Poppins:wght@600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="assets/css/styles.css" />
+	</head>
+	<body class="layout-root bg-neutral-50 text-gray-800 font-body">
+		<header class="site-header">
+			<div class="container-p py-3 flex items-center gap-3">
+				<a
+					href="index.html"
+					class="flex items-center gap-2 shrink-0"
+					aria-label="首頁"
+				>
+					<span
+						class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-pink text-white font-bold"
+						>C2C</span
+					>
+					<span
+						class="hidden sm:block text-xl font-bold tracking-tight font-heading"
+						>彩市集</span
+					>
+				</a>
+				<div class="flex-1"></div>
+				<nav class="flex items-center gap-1 sm:gap-2">
+					<button
+						id="cartOpen"
+						type="button"
+						class="relative btn-ghost"
+						aria-label="購物車"
+						aria-haspopup="dialog"
+						aria-expanded="false"
+					>
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							class="w-6 h-6"
+						>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								stroke-width="2"
+								d="M3 3h2l.4 2M7 13h10l3-8H6.4M7 13l-1.6-8M7 13l-2 9m12-9l-2 9m-6 0h8"
+							/>
+						</svg>
+						<span id="cartBadge" class="badge absolute -top-1 -right-1">0</span>
+					</button>
+				</nav>
+			</div>
+		</header>
+
+		<main class="layout-main container-p mt-6 md:mt-8 space-y-8">
+			<!-- 上方區塊（單一卡片）：左側圖片 + 右側功能列 -->
+			<section class="card p-6 md:p-8 bg-white">
+				<!-- Grid: 手機為單欄、桌機為左右兩欄 -->
+				<div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+					<!-- 左側圖片區 -->
+					<div class="md:col-span-5 flex flex-col items-center md:items-start">
+						<div
+							id="mainImageWrap"
+							class="relative aspect-square rounded-2xl overflow-hidden bg-gray-100 flex items-center justify-center w-full max-w-[480px]"
+						>
+							<img
+								id="mainImage"
+								alt="商品主圖"
+								class="max-w-full max-h-full object-contain"
+							/>
+						</div>
+						<div
+							class="mt-4 flex gap-2 overflow-x-auto w-full"
+							id="thumbs"
+						></div>
+					</div>
+
+					<!-- 右側功能列 -->
+					<div class="md:col-span-7 flex flex-col gap-6">
+						<!-- 商品資訊 -->
+						<div>
+							<h1 id="pName" class="text-2xl font-bold font-heading"></h1>
+							<div
+								id="pPrice"
+								class="mt-2 text-primary-dark text-xl font-bold"
+							></div>
+							<div class="text-sm text-gray-500">
+								<span id="pBrand"></span> ・ <span id="pSub"></span> ・ ★
+								<span id="pRating"></span>
+							</div>
+						</div>
+
+						<!-- 功能選項 -->
+						<div class="space-y-5">
+							<div>
+								<h3 class="font-semibold mb-2">規格</h3>
+								<div id="specWrap" class="flex flex-wrap gap-2"></div>
+							</div>
+
+							<div>
+								<h3 class="font-semibold mb-2">配送方式</h3>
+								<div id="shipWrap" class="flex flex-wrap gap-2"></div>
+							</div>
+
+							<div class="flex gap-3">
+								<button id="addToCart" class="btn-primary flex-1">
+									加入購物車
+								</button>
+								<button id="buyNow" class="btn-ghost flex-1">直接購買</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- 下方：商品描述 -->
+			<section>
+				<div class="card p-5">
+					<h2 class="font-heading font-bold mb-3">商品規格與描述</h2>
+					<div id="pDesc" class="prose prose-sm max-w-none">
+						<p>
+							這是一個示範商品描述區塊。可放入材質、尺寸、注意事項、保固資訊等內容。
+						</p>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<!-- Lightbox：主圖置左、右側縮圖欄、左右切換（約 50% 視窗，右上可關閉，點外層也可關閉） -->
+		<div id="lightbox" class="hidden fixed inset-0 z-[100]">
+			<div class="absolute inset-0 bg-black/70" data-close="lightbox"></div>
+			<div class="absolute inset-0 p-4 flex items-center justify-center">
+				<div
+					class="bg-white rounded-2xl shadow-glow w-[90vw] md:w-[50vw] h-[50vh] max-w-[900px] min-w-[320px] relative overflow-hidden flex"
+				>
+					<!-- Main preview -->
+					<div
+						class="relative flex-1 flex items-center justify-center bg-gray-50"
+					>
+						<button
+							id="lbPrev"
+							class="btn-circle h-10 w-10 absolute left-3 top-1/2 -translate-y-1/2"
+						>
+							‹
+						</button>
+						<img
+							id="lightboxImg"
+							alt="預覽圖"
+							class="max-w-full max-h-full object-contain"
+						/>
+						<button
+							id="lbNext"
+							class="btn-circle h-10 w-10 absolute right-3 top-1/2 -translate-y-1/2"
+						>
+							›
+						</button>
+						<button
+							class="btn-circle h-9 w-9 absolute top-3 right-3"
+							data-close="lightbox"
+							aria-label="關閉"
+						>
+							✕
+						</button>
+					</div>
+					<!-- Thumbs right -->
+					<div
+						class="w-24 md:w-32 border-l border-gray-100 p-3 overflow-y-auto"
+						id="lbThumbs"
+					></div>
+				</div>
+			</div>
+		</div>
+
+		<!-- 購物車側欄改由 cart.js 動態注入（移除重複標記） -->
+		<script type="module" src="assets/js/modules/app.js"></script>
+		<script type="module" src="assets/js/cart.js"></script>
+		<script type="module" src="assets/js/product-detail.js"></script>
+	</body>
+</html>

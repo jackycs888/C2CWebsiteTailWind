@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="h-full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>商家後台｜彩市集</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="layout-root bg-neutral-50 text-gray-800 font-body">
+  <header class="site-header z-40">
+    <div class="container-p py-3 flex items-center gap-4">
+      <a href="index.html" class="flex items-center gap-2 shrink-0" aria-label="首頁">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-pink text-white font-bold">C2C</span>
+        <span class="hidden sm:block text-xl font-bold tracking-tight font-heading">商家後台</span>
+      </a>
+      <div class="flex-1"></div>
+      <nav class="flex items-center gap-2 text-sm">
+        <a href="products.html" class="btn-ghost">商品列表</a>
+        <a href="merchant-dashboard.html" class="btn-primary">後台總覽</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="layout-main container-p py-6 grid gap-6 xl:grid-cols-[18rem_1fr]">
+    <!-- 側欄：商家資訊 / 統計 / 快速新增 -->
+    <aside class="space-y-4">
+      <div class="card p-5 space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="h-12 w-12 rounded-full bg-gradient-pink text-white grid place-items-center font-bold shadow-hover">店</div>
+          <div class="min-w-0">
+            <p id="merchantName" class="font-semibold truncate">載入中…</p>
+            <p id="merchantId" class="text-xs text-gray-500 truncate">—</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-center">
+          <div class="rounded-lg bg-gray-50 p-3">
+            <p class="text-[11px] text-gray-500">本商家商品</p>
+            <p id="statCount" class="text-lg font-bold">0</p>
+          </div>
+          <div class="rounded-lg bg-gray-50 p-3">
+            <p class="text-[11px] text-gray-500">本月新上架</p>
+            <p id="statNew" class="text-lg font-bold">0</p>
+          </div>
+        </div>
+        <div class="space-y-3">
+          <h2 class="font-heading font-bold text-sm">快速新增商品</h2>
+          <form id="quickAddForm" class="grid gap-3 text-sm">
+            <label class="block">
+              <span class="text-xs text-gray-600">名稱</span>
+              <input name="name" required class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" />
+            </label>
+            <label class="block">
+              <span class="text-xs text-gray-600">價格</span>
+              <input name="price" type="number" required min="0" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" />
+            </label>
+            <button class="btn-primary w-full" type="submit">新增商品</button>
+          </form>
+        </div>
+      </div>
+      <div class="card p-4 space-y-3">
+        <h3 class="font-heading font-bold text-sm">快速操作</h3>
+        <ul class="text-xs space-y-2 text-gray-600">
+          <li>・新增商品即會同步到購物車目錄</li>
+          <li>・商家依商品 ID 前綴自動推導</li>
+          <li>・可在購物車分組進行單一商家結帳</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- 主區：商品管理表格 + 卡片展示 -->
+    <section class="space-y-8">
+      <div class="flex items-center justify-between">
+        <h1 class="text-xl font-heading font-bold">商品管理</h1>
+        <div class="text-xs text-gray-500">本地模擬資料庫（自動與目錄合併）</div>
+      </div>
+      <div class="card p-4 overflow-auto">
+        <table class="w-full text-sm whitespace-nowrap">
+          <thead>
+            <tr class="text-left bg-gray-50">
+              <th class="px-3 py-2 font-medium">ID</th>
+              <th class="px-3 py-2 font-medium">名稱</th>
+              <th class="px-3 py-2 font-medium text-right">價格</th>
+              <th class="px-3 py-2 font-medium">商家</th>
+              <th class="px-3 py-2 font-medium text-right">操作</th>
+            </tr>
+          </thead>
+          <tbody id="merchantTableBody"></tbody>
+        </table>
+      </div>
+      <div class="space-y-4">
+        <h2 class="font-heading font-bold text-lg">商家商品卡片一覽</h2>
+        <div id="merchantCardGrid" class="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scripts -->
+  <script type="module" src="assets/js/api.js"></script>
+  <script type="module" src="assets/js/modules/app.js"></script>
+  <script type="module" src="assets/js/cart.js"></script>
+  <script type="module" src="assets/js/modules/merchant-dashboard.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>會員中心｜彩市集</title>
+    <meta name="description" content="彩市集會員中心，檢視帳號資訊與登出。" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23FF67A3'/><text x='50' y='60' font-size='50' text-anchor='middle' fill='white'>C</text></svg>" />
+    <!-- 共用字體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+    <!-- 自訂匯出的樣式 (取代 Tailwind CDN) -->
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body class="layout-root bg-neutral-50 text-gray-800 font-body">
+    <!-- 共用導覽列：與首頁一致，確保 app.js 的登入狀態切換邏輯可重用 -->
+    <header class="site-header">
+      <div class="container-p py-3 flex items-center gap-3">
+        <a href="index.html" class="flex items-center gap-2 shrink-0" aria-label="首頁">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-pink text-white font-bold">C2C</span>
+          <span class="hidden sm:block text-xl font-bold tracking-tight font-heading">彩市集</span>
+        </a>
+        <div class="flex-1"></div>
+        <nav class="flex items-center gap-1 sm:gap-2">
+          <button id="loginOpen" class="btn-ghost" type="button">登入</button>
+          <button id="signupOpen" class="btn-ghost" type="button">註冊</button>
+          <button id="memberCenter" class="btn-ghost hidden" type="button">會員中心</button>
+          <button id="logoutBtn" class="btn-ghost hidden" type="button">登出</button>
+          <a id="becomeSeller" href="#" class="btn-primary hidden sm:inline-flex" role="button">成為賣家</a>
+          <a id="sellerCenter" href="#" class="btn-ghost hidden sm:inline-flex" role="button">賣家中心</a>
+          <button id="cartOpen" type="button" class="relative btn-ghost" aria-label="購物車" aria-haspopup="dialog" aria-expanded="false">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l3-8H6.4M7 13l-1.6-8M7 13l-2 9m12-9l-2 9m-6 0h8"/></svg>
+            <span id="cartBadge" class="badge absolute -top-1 -right-1">0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="layout-main">
+      <section class="container-p mt-10 md:mt-10">
+        <div class="grid md:grid-cols-[16rem_1fr] xl:grid-cols-[18rem_1fr] gap-6 items-start">
+          <!-- 側邊欄 -->
+          <aside id="memberSidebar" class="card p-6 md:p-8 space-y-6">
+            <div class="flex items-center gap-3">
+              <div class="h-12 w-12 rounded-full bg-gradient-pink grid place-items-center text-white font-bold">M</div>
+              <div>
+                <div class="text-sm text-gray-600">已登入帳號</div>
+                <div id="memberEmail" class="font-semibold">載入中...</div>
+              </div>
+            </div>
+            <nav class="space-y-2">
+              <a href="#" data-section="orders" class="flex items-center gap-2 px-4 py-3 rounded-lg hover:bg-gray-50 ring-1 ring-transparent">
+                <span>我的訂單</span>
+              </a>
+              <a href="#" data-section="profile" class="flex items-center gap-2 px-4 py-3 rounded-lg hover:bg-gray-50 ring-1 ring-transparent">
+                <span>個人資料</span>
+              </a>
+              <a href="#" data-section="addresses" class="flex items-center gap-2 px-4 py-3 rounded-lg hover:bg-gray-50 ring-1 ring-transparent">
+                <span>地址管理</span>
+              </a>
+            </nav>
+            <div class="pt-2 border-t border-gray-200">
+              <button id="logoutNow" class="btn-primary w-full bg-red-500 hover:bg-red-600">登出</button>
+            </div>
+          </aside>
+
+          <!-- 內容區 -->
+          <div class="space-y-6">
+            <!-- 訂單 -->
+            <section data-pane="orders" class="space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-xl font-bold font-heading">我的訂單</h2>
+                <a href="index.html" class="btn-ghost">回首頁</a>
+              </div>
+              <div id="orderTabs" class="flex items-center gap-2">
+                <button data-filter="all" class="px-4 py-2 rounded-lg ring-1 ring-primary/20">全部</button>
+                <button data-filter="processing" class="px-4 py-2 rounded-lg ring-1 ring-primary/20">處理中</button>
+                <button data-filter="shipped" class="px-4 py-2 rounded-lg ring-1 ring-primary/20">已出貨</button>
+                <button data-filter="completed" class="px-4 py-2 rounded-lg ring-1 ring-primary/20">已完成</button>
+              </div>
+              <div id="ordersList" class="grid grid-cols-1 gap-4"></div>
+            </section>
+
+            <!-- 個人資料（占位） -->
+            <section data-pane="profile" class="hidden">
+              <div class="card p-6 md:p-8">
+                <h2 class="text-lg font-bold mb-2">個人資料</h2>
+                <p class="text-sm text-gray-600">此區即將推出，敬請期待。</p>
+              </div>
+            </section>
+
+            <!-- 地址管理（占位） -->
+            <section data-pane="addresses" class="hidden">
+              <div class="card p-6 md:p-8">
+                <h2 class="text-lg font-bold mb-2">地址管理</h2>
+                <p class="text-sm text-gray-600">此區即將推出，敬請期待。</p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer mt-16">
+      <div class="container-p py-4 text-xs text-gray-500 text-center">
+        © <span id="memberYear"></span> 彩市集 C2C. All rights reserved.
+      </div>
+    </footer>
+
+    <!-- 購物車側欄由 cart.js 動態注入 -->
+    <script type="module" src="assets/js/cart.js"></script>
+    <script type="module" src="assets/js/modules/app.js"></script>
+    <script type="module" src="assets/js/modules/member-dashboard.js"></script>
+  </body>
+</html>

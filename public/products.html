@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="h-full">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>商品列表｜彩市集</title>
+		<meta name="description" content="依分類瀏覽商品，支援品牌與子分類篩選。" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Poppins:wght@600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="assets/css/styles.css" />
+	</head>
+
+	<body class="layout-root bg-neutral-50 text-gray-800 font-body">
+		<!-- Header -->
+		<header class="site-header">
+			<div class="container-p py-3 flex items-center gap-3">
+				<a
+					href="index.html"
+					class="flex items-center gap-2 shrink-0"
+					aria-label="首頁"
+				>
+					<span
+						class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-pink text-white font-bold"
+						>C2C</span
+					>
+					<span
+						class="hidden sm:block text-xl font-bold tracking-tight font-heading"
+						>彩市集</span
+					>
+				</a>
+
+				<div class="flex-1">
+					<form
+						id="searchForm"
+						class="flex items-stretch gap-0 max-w-2xl mx-auto"
+						role="search"
+						aria-label="站內搜尋"
+					>
+						<button
+							id="categoryToggle"
+							type="button"
+							aria-haspopup="listbox"
+							aria-expanded="false"
+							class="px-3 xs:px-4 py-2 bg-gray-50 border border-gray-200 rounded-l-lg text-sm flex items-center gap-2 hover:bg-gray-100"
+						>
+							<span id="selectedCategory" class="truncate">全部</span>
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 20 20"
+								fill="currentColor"
+								class="w-4 h-4"
+							>
+								<path
+									fill-rule="evenodd"
+									d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.25a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z"
+									clip-rule="evenodd"
+								/>
+							</svg>
+						</button>
+						<input
+							id="searchInput"
+							class="flex-1 min-w-0 px-3 xs:px-4 py-2 border-y border-gray-200 focus:outline-none"
+							type="search"
+							placeholder="搜尋商品、品牌或賣家"
+						/>
+						<button
+							class="btn-primary rounded-r-lg"
+							type="submit"
+							aria-label="搜尋"
+						>
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								class="w-5 h-5"
+							>
+								<path
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="2"
+									d="M21 21l-4.35-4.35M10 18a8 8 0 100-16 8 8 0 000 16z"
+								/>
+							</svg>
+							<span class="hidden sm:inline">搜尋</span>
+						</button>
+					</form>
+					<ul
+						id="categoryList"
+						role="listbox"
+						class="hidden absolute mt-1 w-40 max-h-64 overflow-auto bg-white border border-gray-200 rounded-lg shadow-md z-50"
+					></ul>
+				</div>
+
+				<nav class="flex items-center gap-1 sm:gap-2">
+					<button id="loginOpen" href="#" class="btn-ghost" type="button">登入</button>
+					<button id="signupOpen" href="#" class="btn-ghost" type="button">註冊</button>
+					<a href="#" class="btn-primary hidden sm:inline-flex" role="button"
+						>成為賣家</a
+					>
+					<button
+						id="cartOpen"
+						type="button"
+						class="relative btn-ghost"
+						aria-label="購物車"
+						aria-haspopup="dialog"
+						aria-expanded="false"
+					>
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							class="w-6 h-6"
+						>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								stroke-width="2"
+								d="M3 3h2l.4 2M7 13h10l3-8H6.4M7 13l-1.6-8M7 13l-2 9m12-9l-2 9m-6 0h8"
+							/>
+						</svg>
+						<span id="cartBadge" class="badge absolute -top-1 -right-1">0</span>
+					</button>
+				</nav>
+			</div>
+		</header>
+
+		<!-- Main -->
+		<main class="layout-main container-p mt-6 md:mt-8">
+			<!-- 手機單欄、桌機左右欄 -->
+			<div class="grid grid-cols-1 md:grid-cols-[16rem_1fr] gap-6">
+				<!-- Sidebar Filter -->
+				<aside class="space-y-4">
+					<div class="card p-4 space-y-6">
+						<div>
+							<h3 class="font-heading font-bold text-neutral-800 mb-2">品牌</h3>
+							<ul id="brandFilters" class="space-y-2 text-sm"></ul>
+						</div>
+						<div>
+							<h3 class="font-heading font-bold text-neutral-800 mb-2">
+								子分類
+							</h3>
+							<ul id="subFilters" class="space-y-2 text-sm"></ul>
+						</div>
+						<button id="clearFilters" class="btn-ghost w-full">清除篩選</button>
+					</div>
+				</aside>
+
+				<!-- Product List -->
+				<section class="flex flex-col">
+					<div class="flex items-center justify-between mb-4 flex-wrap gap-4">
+						<h1 id="pageTitle" class="text-lg md:text-xl font-bold"></h1>
+						<div class="flex items-center gap-4">
+							<label class="flex items-center gap-2 text-sm text-gray-700">
+								<input
+									id="featuredOnlyToggle"
+									type="checkbox"
+									class="accent-primary"
+								/>
+								<span>只看精選</span>
+							</label>
+							<div class="text-sm text-gray-500">
+								<span id="resultCount">0</span> 項商品
+							</div>
+						</div>
+					</div>
+
+					<div
+						id="productsGrid"
+						class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"
+					></div>
+				</section>
+			</div>
+		</main>
+
+		<!-- 購物車側欄改由 cart.js 動態注入（移除重複標記） -->
+		<script type="module" src="assets/js/modules/app.js"></script>
+		<script type="module" src="assets/js/cart.js"></script>
+		<script type="module" src="assets/js/data/products-data.js"></script>
+		<script
+			type="module"
+			src="assets/js/modules/product-list-advanced.js"
+		></script>
+	</body>
+</html>

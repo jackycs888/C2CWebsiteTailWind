@@ -1,0 +1,157 @@
+# 🧭 .copilot-instructions — C2C Platform Layout & Component Style Guide
+# (for HTML + Tailwind CSS projects)
+
+## 🌈 Overview / 簡介
+You are assisting in building a **C2C e-commerce website** (類似 Shopee / 蝦皮).
+The frontend uses **HTML + Tailwind CSS** with modular JS files.
+Your goal is to generate **semantic, consistent, and responsive** code that follows these design conventions.
+
+你的任務是協助建立一個 **C2C 電商網站前端**，
+請依照以下規範產生 **語意清晰、風格一致且響應式（RWD）** 的版面。
+
+---
+
+## 🧱 Layout Rules / 版面結構規範
+
+1. **Use CSS Grid for page-level layout**
+   - 適用於：整體版型（Header / Sidebar / Main / Footer）
+   - 範例：
+     ```html
+     <main class="grid grid-cols-[16rem_1fr] gap-6">
+       <aside> ... </aside>
+       <section> ... </section>
+     </main>
+     ```
+
+2. **Use Flexbox for component alignment**
+   - 適用於：導覽列、按鈕列、表單、卡片內部等。
+   - 範例：
+     ```html
+     <div class="flex items-center justify-between gap-4">
+       <button>上一頁</button>
+       <button>下一頁</button>
+     </div>
+     ```
+
+3. **Rule of Thumb / 使用原則**
+   - Grid = 版面骨架（結構層）
+   - Flex = 內容排列（元件層）
+
+---
+
+## 🧩 Component Patterns / 元件樣式範例
+
+### 🧱 Card 元件
+```html
+<div class="card bg-white rounded-2xl shadow-md p-4 md:p-6 hover:shadow-lg transition">
+  <!-- inner content -->
+</div>
+```
+用途：商品卡片、資訊框、彈窗內容等。
+
+---
+
+### 🔘 Button 樣式
+
+| 類型 | Tailwind Classes | 用途 |
+|------|------------------|------|
+| **Primary** | `btn-primary px-4 py-2 rounded-lg font-semibold bg-primary text-white hover:bg-primary-dark transition` | 主要行動按鈕 |
+| **Ghost** | `btn-ghost px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100` | 次要操作或清除 |
+| **Circle** | `btn-circle h-9 w-9 flex items-center justify-center rounded-full hover:bg-gray-100` | 圓形圖示按鈕 |
+
+---
+
+### 🏷️ Badge / 標籤
+```html
+<span class="badge inline-flex items-center justify-center text-xs font-medium rounded-full bg-primary text-white px-2 py-0.5">
+  3
+</span>
+```
+用途：顯示數量、狀態、標記。
+
+---
+
+### 🛍️ 商品卡片（Product Card）
+```html
+<div class="card bg-white rounded-2xl shadow-sm hover:shadow-md transition flex flex-col">
+  <img src="..." alt="商品圖片" class="aspect-square object-cover rounded-t-2xl" />
+  <div class="p-3 flex flex-col flex-1">
+    <h3 class="font-semibold text-sm line-clamp-2 flex-1">商品名稱</h3>
+    <div class="mt-1 text-primary-dark font-bold">$499</div>
+    <button class="btn-primary w-full mt-2">加入購物車</button>
+  </div>
+</div>
+```
+在清單中使用：
+```html
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+  <!-- Product cards -->
+</div>
+```
+
+---
+
+### 💬 Modal / Lightbox
+```html
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+  <div class="card w-full max-w-md p-6 relative">
+    <button class="btn-circle absolute top-3 right-3">✕</button>
+    <h3 class="text-lg font-heading font-bold mb-4">標題</h3>
+    <!-- 內容 -->
+  </div>
+</div>
+```
+
+---
+
+## 🎨 Design Tokens / 設計代號
+
+| 類別 | 範例 Class | 用途 |
+|------|-------------|------|
+| **主色調** | `bg-primary`, `text-primary-dark` | 品牌顏色（#FF67A3） |
+| **中性色** | `bg-neutral-50`, `text-gray-700`, `border-gray-200` | 背景與分隔線 |
+| **字型** | `font-heading`, `font-body` | 標題與內文區分 |
+| **間距** | `space-y-*`, `gap-*` | 區塊內部間距統一 |
+
+---
+
+## 📐 Responsive Behavior / 響應式設計
+
+| Breakpoint | 寬度 | 用途 |
+|-------------|------|------|
+| `sm:` | ≥640px | 小螢幕（手機橫放） |
+| `md:` | ≥768px | 平板或中型螢幕 |
+| `lg:` | ≥1024px | 桌機版本 |
+| `xl:` | ≥1280px | 寬螢幕展示 |
+
+建議：  
+- 手機單欄、桌機多欄。  
+- 使用 `grid-cols-1 md:grid-cols-2 lg:grid-cols-4` 這類模式。  
+
+---
+
+## 🧠 Keyword Behaviors for Copilot / Copilot 關鍵字邏輯
+
+| 使用者輸入關鍵字 | Copilot 預期生成樣式 |
+|----------------|----------------------|
+| **「新增卡片區塊」** | 使用 `.card` + `flex flex-col` |
+| **「商品牆 / 產品清單」** | 使用 `grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4` |
+| **「彈出視窗 / 登入框」** | 使用 `fixed inset-0 flex items-center justify-center` + backdrop |
+| **「分類導覽列」** | 使用 `flex overflow-x-auto gap-4 snap-x snap-mandatory` |
+| **「RWD 版面」** | 混合使用 `grid` 與 `flex`，加入響應式前綴（`sm:`、`md:`） |
+
+---
+
+## ✅ Output Expectations / 輸出標準
+
+1. 所有生成的 HTML 必須是 **語意清晰（semantic）**、**響應式（responsive）**、**乾淨（readable）**。
+2. 優先使用 Tailwind utility classes，不使用自定義 CSS（除非必要）。
+3. Flex 與 Grid 搭配時：
+   - Grid 控制整體佈局
+   - Flex 控制內容對齊
+4. 自動添加可重用 class，如 `.card`, `.btn-primary`, `.container-p`。
+5. 若使用 Vue / React，可直接在 `<template>` 或 JSX 中使用相同 class。
+
+---
+
+**End of Copilot Instruction File**

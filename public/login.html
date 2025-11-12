@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>登入｜彩市集</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+
+  <body class="min-h-screen bg-neutral-50 flex items-center justify-center p-6">
+    <main class="grid md:grid-cols-2 w-full max-w-5xl bg-white rounded-2xl shadow-lg overflow-hidden">
+      <!-- 左側：圖像區 -->
+      <div class="hidden md:flex items-center justify-center bg-gradient-to-br from-primary to-pink-400 text-white font-heading">
+        <div class="text-center p-10">
+          <h1 class="text-3xl font-bold mb-3">歡迎回來</h1>
+          <p class="text-sm text-white/90">登入後繼續探索你的彩市集！</p>
+        </div>
+      </div>
+
+      <!-- 右側：登入表單 -->
+      <div class="flex items-center justify-center p-8">
+        <form id="loginForm" class="card w-full max-w-sm space-y-4">
+          <h2 class="text-2xl font-bold text-center mb-4">登入帳號</h2>
+
+          <div>
+            <label class="block text-sm font-medium mb-1">電子郵件</label>
+            <input
+              name="email"
+              type="email"
+              class="input w-full"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-1">密碼</label>
+            <input
+              name="password"
+              type="password"
+              class="input w-full"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn-primary w-full">登入</button>
+
+          <p class="text-center text-sm text-gray-500">
+            還沒有帳號？
+            <a href="register.html" class="text-primary hover:underline">註冊</a>
+          </p>
+        </form>
+      </div>
+    </main>
+
+    <script type="module" src="assets/js/modules/app.js"></script>
+    <script type="module" src="assets/js/modules/auth.js"></script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "name": "c2c-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "C2C e-commerce landing page with Node.js, Express, Tailwind CSS",
+  "main": "server.js",
+  "scripts": {
+    "dev:css": "tailwindcss -i ./src/input.css -o ./public/assets/css/styles.css --watch",
+    "build:css": "tailwindcss -i ./src/input.css -o ./public/assets/css/styles.css --minify",
+    "dev:server": "nodemon server.js",
+    "dev": "concurrently \"npm:dev:css\" \"npm:dev:server\"",
+    "build": "npm run build:css",
+    "start": "node server.js",
+    "serve:http": "http-server public -p 8080 -c-1 -o"
+  },
+  "keywords": [
+    "c2c",
+    "ecommerce",
+    "tailwind",
+    "express",
+    "landing"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.17",
+    "concurrently": "^9.1.0",
+    "nodemon": "^3.1.7",
+    "tailwindcss": "^4.1.17"
+  }
+}
